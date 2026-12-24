@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>S8eref4ct2sGvXlHbDhYz2g5Q4DvKhh1gjDSyMzvQrQ=_1</activeVersionIdentifier>
+    <developerName>Doctor_Field_Generation</developerName>
+    <masterLabel>Doctor Field Generation</masterLabel>
+    <overridable>false</overridable>
+    <relatedEntity>doctor__c</relatedEntity>
+    <relatedField>doctor__c.Description__c</relatedField>
+    <templateVersions>
+        <content>you are a professional salesforce agent.write a professional description about given salesforce record.
+​Doctor&apos;s Name:-{{Input.doctor__c.Name__c}}
+​mobile No:-{{Input.doctor__c.Mobile__c}}
+​Email:- {{Input.doctor__c.Email__c}}
+​Specialization:-{{Input.doctor__c.Specialization__c}}
+​Department:- {{Input.doctor__c.Department__c}}
+​Doctor ID:-{{Input.doctor__c.Name}}
+​Record Id:- {{Input.doctor__c.Id}}
+​Availability:-{{Input.doctor__c.Availability__c}}
+​Appointment:-{{RelatedList.doctor__c.Appointments__r.Records}}
+​Medical records:-{{RelatedList.doctor__c.Medical_Records__r.Records}}
+​Prescription:- {{RelatedList.doctor__c.Prescriptions__r.Records}}
+⁠</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>RelatedEntity</apiName>
+            <definition>SOBJECT://doctor__c</definition>
+            <referenceName>Input.doctor__c</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT56Luna</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>invocable://getRelatedList</definition>
+            <description>Gets a related list for the specified parent record id and related list name</description>
+            <label>Appointments</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>parentRecordId</parameterName>
+                <valueExpression>{{Input.doctor__c.Id}}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>relatedListName</parameterName>
+                <valueExpression>Appointments__r</valueExpression>
+            </parameters>
+            <referenceName>RelatedList.doctor__c.Appointments__r.Records</referenceName>
+        </templateDataProviders>
+        <templateDataProviders>
+            <definition>invocable://getRelatedList</definition>
+            <description>Gets a related list for the specified parent record id and related list name</description>
+            <label>Medical Records</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>parentRecordId</parameterName>
+                <valueExpression>{{Input.doctor__c.Id}}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>relatedListName</parameterName>
+                <valueExpression>Medical_Records__r</valueExpression>
+            </parameters>
+            <referenceName>RelatedList.doctor__c.Medical_Records__r.Records</referenceName>
+        </templateDataProviders>
+        <templateDataProviders>
+            <definition>invocable://getRelatedList</definition>
+            <description>Gets a related list for the specified parent record id and related list name</description>
+            <label>Prescriptions</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>parentRecordId</parameterName>
+                <valueExpression>{{Input.doctor__c.Id}}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>relatedListName</parameterName>
+                <valueExpression>Prescriptions__r</valueExpression>
+            </parameters>
+            <referenceName>RelatedList.doctor__c.Prescriptions__r.Records</referenceName>
+        </templateDataProviders>
+        <templateFormat>Jinja</templateFormat>
+        <versionIdentifier>S8eref4ct2sGvXlHbDhYz2g5Q4DvKhh1gjDSyMzvQrQ=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__fieldCompletion</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

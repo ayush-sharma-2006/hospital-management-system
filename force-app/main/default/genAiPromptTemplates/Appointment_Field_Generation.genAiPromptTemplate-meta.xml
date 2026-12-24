@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>S8eref4ct2sGvXlHbDhYz2g5Q4DvKhh1gjDSyMzvQrQ=_1</activeVersionIdentifier>
+    <developerName>Appointment_Field_Generation</developerName>
+    <masterLabel>Appointment Field Generation</masterLabel>
+    <overridable>false</overridable>
+    <relatedEntity>Appointment__c</relatedEntity>
+    <relatedField>Appointment__c.Description__c</relatedField>
+    <templateVersions>
+        <content>you are a professional Salesforce agent.write a professional description about given salesforce records.
+​Appointment Id:-{{Input.Appointment__c.Name}}
+​Doctor&apos;s name:-{{Input.Appointment__c.doctor__r.Name__c}}
+​Doctor Id:-{{Input.Appointment__c.doctor__r.Name}}
+​Patient&apos;s Name:-{{Input.Appointment__c.patient__r.Name__c}}
+​Patient Id:- {{Input.Appointment__c.patient__r.Name}}
+​Appointment Time:-{{Input.Appointment__c.Appointment_Date__c}}
+​Appointment Date:-{{Input.Appointment__c.Appointment_Date__c}}
+​Status:-{{Input.Appointment__c.Status__c}}
+​Record Id:-{{Input.Appointment__c.Id}}
+​⁠</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>RelatedEntity</apiName>
+            <definition>SOBJECT://Appointment__c</definition>
+            <referenceName>Input.Appointment__c</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT56Luna</primaryModel>
+        <status>Published</status>
+        <templateFormat>Jinja</templateFormat>
+        <versionIdentifier>S8eref4ct2sGvXlHbDhYz2g5Q4DvKhh1gjDSyMzvQrQ=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__fieldCompletion</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>
